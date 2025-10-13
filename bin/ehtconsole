@@ -3263,7 +3263,7 @@ function wifi_tools
 	else
 		echo -e ""$RS" 1"$CE") Fluxion"$CE"               The future of MITM WPA attacks"
 	fi
-	if [[ -f /usr/bin/wifite ]]
+	if [[ -d /root/wifite2 ]]
 	then
 		echo -e ""$YS" 2"$CE") Wifite                Automated wireless attack tool"
 	else
@@ -3473,7 +3473,7 @@ function wifi_tools
 		fi
 	elif [[ "$APPP" = "2" ]]
 	then
-		if [[ -f /usr/bin/wifite ]]
+		if [[ -d /root/wifite2 ]]
 		then
 			wifite
 		else
@@ -10159,10 +10159,19 @@ clear
 		#~ chmod +x install.sh
 		#~ ./install.sh -i	
 	}
-	function install_wifite
+	function install_wifite2
+	foldname="wifite2"
+		gitlink="https://github.com/kimocoder/wifite2.git"
+		install_default
 	{
 clear
-		apt-get install -y wifite
+		cloned=$?
+		if [[ "$cloned" == 1 ]]
+		then
+		        cd /root/wifite2
+		        sudo python3 setup.py install
+			./install.sh	
+		fi
 	}
 	function install_wifiphisher
 	{
